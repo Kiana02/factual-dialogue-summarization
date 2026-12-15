@@ -1,0 +1,31 @@
+# datasets
+data/*
+!data/*.py
+!data/*.sh
+!data/README.md
+
+# models and checkpoints
+checkpoints/
+outputs/
+*.ckpt
+*.pt
+*.bin
+*.safetensors
+
+# secrets
+.env
+*.key
+kaggle.json
+
+# Python and notebooks
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+
+# logs and OS files
+wandb/
+runs/
+*.log
+.DS_Store
+Thumbs.db
