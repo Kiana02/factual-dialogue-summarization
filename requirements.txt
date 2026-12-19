@@ -13,7 +13,7 @@ fsspec<=2023.6.0
 protobuf==3.20.3
 setuptools<70
 wandb<0.18
-rouge_score
-nltk
-sentencepiece
-tensorboard
+rouge-score==0.1.2
+nltk==3.10.4
+sentencepiece==0.2.3
+tensorboard==2.20.0
