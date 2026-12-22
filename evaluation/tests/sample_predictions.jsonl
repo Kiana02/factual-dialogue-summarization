@@ -1,0 +1,5 @@
+{"id": "t1", "dialogue": "Marco: Football Saturday?\nLuca: Can't, my knee is bad. Sunday?\nMarco: Sunday 10am.", "reference": "Luca can't play on Saturday because of his knee, so they will play on Sunday at 10am.", "prediction": "Luca can't play on Saturday because of his knee, so they will play on Sunday at 10am."}
+{"id": "t2", "dialogue": "Anna: I'll come to dinner tonight.\nTom: Great!", "reference": "Anna is coming to dinner.", "prediction": "Anna is not coming to dinner."}
+{"id": "t3", "dialogue": "Sara: Can you buy milk?\nBen: Sure.", "reference": "Ben will buy milk for Sara.", "prediction": "The weather was lovely yesterday."}
+{"id": "t4", "dialogue": "Eva: Meeting moved to 3pm.\nJoe: Ok.", "reference": "The meeting is moved to 3pm.", "prediction": ""}
+{"id": "t5", "dialogue": "Lea: I lost my keys.\nMax: Check the car.\nLea: Found them in the car!", "reference": "Lea lost her keys and found them in the car after Max suggested it.", "prediction": "Lea found her keys in the car."}
