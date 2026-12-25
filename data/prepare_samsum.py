@@ -20,6 +20,9 @@ SUBSET_SIZES = [1000, 3000]
 
 DATASET_URL = "https://arxiv.org/src/1911.12237v2/anc/corpus.7z"
 
+# Expected SHA-256 checksum of the original archive
+DATASET_SHA256 = "a97674c66726f66b98a08ca5e8868fb8af9d4843f2b05c4f839bc5cfe91e8899"
+
 PROJECT_DIR = Path(__file__).resolve().parents[1]
 RAW_DIR = PROJECT_DIR / "data" / "raw"
 OUTPUT_DIR = PROJECT_DIR / "data" / "processed"
@@ -31,15 +34,27 @@ RESULTS_DIR = PROJECT_DIR / "results"
 # ============================================================
 
 def download_dataset():
-    """Download and extract the original SAMSum dataset."""
+    """Download, verify, and extract the original SAMSum dataset."""
 
     RAW_DIR.mkdir(parents=True, exist_ok=True)
     archive_path = RAW_DIR / "corpus.7z"
 
+    # Download the dataset if necessary
     if not archive_path.exists():
         urllib.request.urlretrieve(DATASET_URL, archive_path)
         print("Dataset downloaded successfully.")
 
+    # Verify the archive checksum before extraction
+    actual_checksum = hashlib.sha256(
+        archive_path.read_bytes()
+    ).hexdigest()
+
+    if actual_checksum != DATASET_SHA256:
+        raise ValueError("Dataset checksum mismatch.")
+
+    print("Dataset checksum verification passed.")
+
+    # Extract the verified dataset archive
     with py7zr.SevenZipFile(archive_path, mode="r") as archive:
         archive.extractall(path=RAW_DIR)
 
