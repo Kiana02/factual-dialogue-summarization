@@ -1,0 +1,14 @@
+{
+    "model": "MingZhong/unieval-sum",
+    "repository_commit": "d33e7b6cfebe97b2bafe435adbd818230d5a416a",
+    "dataset": "SAMSum",
+    "samples": 819,
+    "device": "cuda:0",
+    "dimensions": [
+        "coherence",
+        "fluency",
+        "relevance"
+    ],
+    "execution_time_seconds": 172.50146213399967,
+    "rounded_agreement": true
+}

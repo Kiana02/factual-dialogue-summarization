@@ -1,0 +1,5 @@
+Category,Summary,coherence,fluency,relevance
+Correct,Anna will attend the party tomorrow at 8 PM.,0.9831945957361151,0.9597245473663544,0.9190565475215912
+Ungrammatical,Anna party tomorrow 8 PM go.,0.6322407690895055,0.005520684225862505,0.5784670171614157
+Temporal Error,Anna will attend the party tomorrow at 10 PM.,0.8157148369533512,0.9591450735381271,0.8126934626521565
+Irrelevant,The weather is sunny and warm.,0.8369418176266796,0.9652391086519184,0.784557021864033

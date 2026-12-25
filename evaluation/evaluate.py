@@ -61,7 +61,77 @@ def compute_length(records):
     return corpus, per_example
 
 
+
+def compute_alignscore(records):
+    """Compute overall and per-example factual consistency scores."""
+
+    import math
+    import torch
+    from alignscore import AlignScore
+
+    # Retrieve checkpoint configuration
+    checkpoint = os.environ.get("ALIGNSCORE_CHECKPOINT")
+
+    if not checkpoint or not os.path.isfile(checkpoint):
+        raise ValueError("A valid AlignScore checkpoint is required.")
+
+    # Configure the evaluation device
+    device = os.environ.get(
+        "ALIGNSCORE_DEVICE",
+        "cuda:0" if torch.cuda.is_available() else "cpu"
+    )
+
+    # Configure inference batch size
+    batch_size = int(
+        os.environ.get("ALIGNSCORE_BATCH_SIZE", "8")
+    )
+
+    if batch_size <= 0:
+        raise ValueError("Batch size must be positive.")
+
+    # Initialize the pretrained evaluator
+    scorer = AlignScore(
+        model="roberta-base",
+        batch_size=batch_size,
+        device=device,
+        ckpt_path=checkpoint,
+        evaluation_mode="nli_sp"
+    )
+
+    # Prepare evaluation inputs
+    contexts = [record["dialogue"] for record in records]
+    claims = [record["prediction"] for record in records]
+
+    # Compute factual consistency scores
+    scores = scorer.score(
+        contexts=contexts,
+        claims=claims
+    )
+
+    scores = [float(score) for score in scores]
+
+    # Validate evaluation results
+    if len(scores) != len(records):
+        raise ValueError("Unexpected number of scores.")
+
+    if not all(math.isfinite(s) and 0 <= s <= 1 for s in scores):
+        raise ValueError("Invalid AlignScore values.")
+
+    # Prepare overall and per-example results
+    corpus = {
+        "alignscore": mean(scores)
+    }
+
+    per_example = [
+        {"alignscore": score}
+        for score in scores
+    ]
+
+    return corpus, per_example
+
+
 METRICS = {
+    "alignscore": compute_alignscore,
     "rouge": compute_rouge,
     "length": compute_length,
 }
