@@ -1,0 +1,4 @@
+Metric,Our Results,Paper Results,Absolute Difference,Rounded Agreement
+coherence,0.9199425311006493,0.92,5.746889935076549e-05,True
+fluency,0.9250951910860683,0.93,0.004904808913931746,True
+relevance,0.966052479476998,0.97,0.003947520523001957,True
