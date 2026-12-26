@@ -1,0 +1,5 @@
+script,train_batch_size,gradient_accumulation,seconds_per_100_steps,peak_memory_MiB,gpu,generation_seconds_per_summary
+mle,4,2,49.6,9325,Tesla T4,0.488
+margin,2,4,265.6,11981,Tesla T4,0.488
+pair,2,4,224.3,10869,Tesla T4,0.488
+mle_batch8,8,1,79.0,14303,Tesla T4,0.488
