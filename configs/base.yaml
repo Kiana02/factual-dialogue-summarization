@@ -1,0 +1,32 @@
+# Frozen settings for Steps 9-12 (see docs/step-6.md).
+# The authors' scripts do not read this file: pass these values as command-line arguments.
+model: google/flan-t5-base
+seed: 42
+
+data:
+  subset: train_1000            # data/processed/train_1000.jsonl (1,000 dialogues)
+  dev_during_training: 200      # first 200 validation dialogues
+  final_dev: 818
+  test: 819                     # final numbers only
+
+training:
+  epochs: 3
+  examples_per_update: 8
+  learning_rate: 3.0e-5
+  weight_decay: 0.01
+  label_smoothing: 0
+  fp16: false
+  max_source_length: 512
+  max_target_length: 128
+  eval_steps: 500
+  save_steps: 500
+  save_total_limit: 1
+
+strategies:
+  mle:            {examples: 1000, max_steps: 375,  batch_size: 4, grad_accumulation: 2}
+  seqdistill:     {examples: 4000, max_steps: 1500, batch_size: 4, grad_accumulation: 2}
+  margincontrast: {examples: 4000, max_steps: 1500, batch_size: 2, grad_accumulation: 4, theta_search: [15, 30], alpha_search: [0.5, 1, 2]}
+  paircontrast:   {examples: 4000, max_steps: 1500, batch_size: 2, grad_accumulation: 4, weight_search: [0.5, 1, 2]}
+
+generation:
+  num_beams: 5
