@@ -8,7 +8,7 @@ This step prepares a common format for model predictions and evaluates the gener
 - `evaluation/evaluate.py` computes ROUGE-1, ROUGE-2 and the average summary length in words. It can evaluate several prediction files and save both overall and per-example results as CSV files.
 - `evaluation/tests/` contains five small examples used to check the main cases.
 
-ROUGE scores are computed with Google's `rouge_score` package without stemming, as in the paper (Appendix A.4). We report F1 scores averaged over examples. Summary length is measured by splitting on whitespace, so the measure does not depend on a model's tokenizer.
+ROUGE scores are computed with Google's `rouge_score` package. The paper uses the Python `evaluate` package 0.4.0 with default parameters (Appendix A.4), so we use the same setting, whose default is no stemming. We report F1 scores averaged over examples. Summary length is measured by splitting on whitespace, so the measure does not depend on a model's tokenizer.
 
 The tests check that a reference compared with itself receives a ROUGE score of 1, that a manually calculated example gives the expected scores, and that the conversion of the authors' output works. Run them with:
 

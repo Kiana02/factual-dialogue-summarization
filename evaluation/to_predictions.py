@@ -18,7 +18,10 @@ def read_generated(path):
             raise ValueError(f"{path}: expected a JSON list of strings")
         return [str(p) for p in preds]
     with open(path, encoding="utf-8") as f:
-        return f.read().split("\n")  # one line per summary, no trailing newline in the authors' file
+        text = f.read()
+    if text.endswith("\n"):
+        text = text[:-1]  # a final newline would otherwise add an empty summary
+    return text.split("\n")  # one line per summary
 
 
 def convert(source_rows, preds, text_key="text", summary_key="summary"):

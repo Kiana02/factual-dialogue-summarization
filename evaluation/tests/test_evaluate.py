@@ -9,7 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 
 from evaluate import evaluate, read_predictions  # noqa: E402
-from to_predictions import convert  # noqa: E402
+from to_predictions import convert, read_generated  # noqa: E402
 
 SAMPLE = os.path.join(HERE, "sample_predictions.jsonl")
 
@@ -55,3 +55,10 @@ def test_convert_authors_output():
 
     with pytest.raises(ValueError):
         convert(source, ["only one"])
+
+
+def test_read_generated_with_final_newline(tmp_path):
+    for content in ["p1\np2", "p1\np2\n"]:
+        path = tmp_path / "generated_predictions.txt"
+        path.write_text(content, encoding="utf-8")
+        assert read_generated(str(path)) == ["p1", "p2"]

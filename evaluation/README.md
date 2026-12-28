@@ -12,10 +12,10 @@ The scripts use a common JSONL format, with one example per line:
 - `evaluate.py` computes ROUGE-1, ROUGE-2 (F1) and average summary length in words. It can also save scores for each example.
 - `tests/` contains a small test set for the evaluation code.
 
-Install the ROUGE package if needed:
+Install the packages needed for evaluation and tests:
 
 ```bash
-pip install rouge-score
+pip install rouge-score==0.1.2 pytest==9.0.2
 ```
 
 ## Usage
