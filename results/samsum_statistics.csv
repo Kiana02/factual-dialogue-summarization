@@ -1,0 +1,6 @@
+Dataset,Samples,Avg Dialogue Words,Std Dialogue Words,Avg Summary Words,Std Summary Words
+Full Train (Cleaned),14731,93.7927,74.0319,20.3184,11.1536
+Train-1000,1000,94.2460,78.0600,20.0980,11.0021
+Train-3000,3000,95.3637,77.8640,20.3650,11.1574
+Validation,818,91.6418,74.4797,20.2836,11.2115
+Test,819,95.5079,75.2253,20.0171,10.6548
