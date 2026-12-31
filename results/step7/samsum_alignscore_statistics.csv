@@ -1,0 +1,12 @@
+Metric,Value
+Number of Samples,819.00000000
+Mean AlignScore,0.69294179
+Standard Deviation,0.24134526
+Median,0.75000608
+Minimum,0.00356045
+Maximum,0.99581844
+25th Percentile,0.52801585
+75th Percentile,0.89840689
+Paper AlignScore,0.80000000
+Absolute Difference,0.10705821
+Execution Time (seconds),83.76227800

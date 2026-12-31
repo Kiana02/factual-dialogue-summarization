@@ -1,0 +1,19 @@
+{
+    "dataset": "SAMSum",
+    "split": "test",
+    "samples": 819,
+    "seed": 42,
+    "model": "roberta-base",
+    "evaluation_mode": "nli_sp",
+    "batch_size": 8,
+    "device": "cuda:0",
+    "authors_commit": "d29d2bca6693f44b10d43bcfb04f12afa2183d0a",
+    "checkpoint_sha256": "6aedb637f0596ab29baef91e94466a57f032e02feea654978518919fe0981607",
+    "dataset_sha256": "020c2fc43360a2c5d4655cf32e818f2ca48c3511dcd3a0433b74ebae19e2061f",
+    "mean_alignscore": 0.6929417917819327,
+    "paper_alignscore": 0.8,
+    "execution_time_seconds": 83.76227800000004,
+    "verification_samples": 50,
+    "verification_mae": 0.0,
+    "verification_max_error": 0.0
+}

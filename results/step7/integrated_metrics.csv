@@ -1,0 +1,2 @@
+run,n,rouge1,rouge2,avg_pred_len,avg_ref_len,alignscore
+samsum_reference_predictions,819,1.0,1.0,20.017094017094017,20.017094017094017,0.6929417917819327

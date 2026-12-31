@@ -1,0 +1,6 @@
+type,summary,AlignScore
+Correct,Anna will attend the party tomorrow at 8 PM.,0.9929956793785095
+Paraphrase,Anna confirms she will join tomorrow's party at 8 PM.,0.9968428611755371
+Temporal Error,Anna will attend the party tomorrow at 10 PM.,0.004986114799976349
+Speaker Error,Sara will attend the party tomorrow at 8 PM.,0.666740357875824
+Hallucination,Anna will attend the party tomorrow at 8 PM and bring a birthday cake.,0.0009105796925723553
