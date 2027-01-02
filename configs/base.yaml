@@ -5,8 +5,8 @@ seed: 42
 
 data:
   subset: train_1000            # data/processed/train_1000.jsonl (1,000 dialogues)
-  dev_during_training: 200      # first 200 validation dialogues
-  final_dev: 818
+  contrast_dev: 20              # required by the contrastive scripts, output unused
+  dev: 818                      # --validation_file
   test: 819                     # final numbers only
 
 training:
@@ -18,15 +18,14 @@ training:
   fp16: false
   max_source_length: 512
   max_target_length: 128
-  eval_steps: 500
-  save_steps: 500
+  logging_steps: 50             # training loss curve
   save_total_limit: 1
 
 strategies:
-  mle:            {examples: 1000, max_steps: 375,  batch_size: 4, grad_accumulation: 2}
-  seqdistill:     {examples: 4000, max_steps: 1500, batch_size: 4, grad_accumulation: 2}
-  margincontrast: {examples: 4000, max_steps: 1500, batch_size: 2, grad_accumulation: 4, theta_search: [15, 30], alpha_search: [0.5, 1, 2]}
-  paircontrast:   {examples: 4000, max_steps: 1500, batch_size: 2, grad_accumulation: 4, weight_search: [0.5, 1, 2]}
+  mle:            {examples: 1000, max_steps: 375,  batch_size: 4, grad_accumulation: 2, eval_steps: 100000, save_steps: 100000}
+  seqdistill:     {examples: 4000, max_steps: 1500, batch_size: 4, grad_accumulation: 2, eval_steps: 100000, save_steps: 100000}
+  margincontrast: {examples: 4000, max_steps: 1500, batch_size: 2, grad_accumulation: 4, eval_steps: 1500, save_steps: 1500, theta_search: [15, 30], alpha_search: [0.5, 1, 2]}
+  paircontrast:   {examples: 4000, max_steps: 1500, batch_size: 2, grad_accumulation: 4, eval_steps: 1500, save_steps: 1500, weight_search: [0.5, 1, 2]}
 
 generation:
-  num_beams: 5
+  num_beams: 4                  # pass --num_beams 4 for mle and seqdistill; hardcoded in the contrastive trainers
